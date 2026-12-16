@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jody ai | كل ما تحتاجه هنا</title>
+<meta name="description" content="Jody ai - كل ما تحتاجه هنا، لسنا الوحيدون ولكننا الأفضل. تصميم مواقع، ملفات شخصية، وتنفيذ طلباتك.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+    colors: {
+      ink: '#070707',      /* الأساسي: أسود عميق من خلفية اللوجو */
+      coal: '#101010',
+      panel: '#161616',
+      silver: '#d6d6d6',   /* الثانوي: فضي/أبيض من القلب والخط */
+      ash: '#8c8c8c',      /* المكمل: رمادي من نص اللوجو */
+    }
+  } }
+}
+</script>
+<style>
+  :root { --ink:#070707; --coal:#101010; --panel:#161616; --silver:#d6d6d6; --ash:#8c8c8c; --line:rgba(255,255,255,.09); }
+  body { font-family:'Cairo',sans-serif; background:var(--ink); color:#eee; }
+  section[id] { scroll-margin-top: 80px; }
+  .glow-text { text-shadow: 0 0 30px rgba(255,255,255,.18); }
+  .btn-primary { background:linear-gradient(135deg,#fff,#bdbdbd); color:#070707; font-weight:700; transition:.3s; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(255,255,255,.22); }
+  .btn-outline { border:1px solid rgba(255,255,255,.3); color:#fff; transition:.3s; }
+  .btn-outline:hover { background:rgba(255,255,255,.08); border-color:#fff; }
+  .card { background:linear-gradient(180deg,#171717,#0f0f0f); border:1px solid var(--line); transition:.35s; }
+  .card:hover { transform:translateY(-6px); border-color:rgba(255,255,255,.35); box-shadow:0 18px 40px rgba(0,0,0,.6), 0 0 30px rgba(255,255,255,.05); }
+  .icon-box { background:linear-gradient(135deg,#fff,#a9a9a9); color:#070707; }
+  .divider { width:70px; height:3px; background:linear-gradient(90deg,transparent,#fff,transparent); margin:14px auto 0; }
+  .hero-bg {
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.07), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,.05), transparent 40%),
+      #070707;
+  }
+  .grid-bg { background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:44px 44px; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  @keyframes pulseGlow { 0%,100%{opacity:.35;transform:scale(1)} 50%{opacity:.65;transform:scale(1.08)} }
+  .float { animation:float 5s ease-in-out infinite; }
+  .pulse-glow { animation:pulseGlow 4s ease-in-out infinite; }
+  .reveal { opacity:0; transform:translateY(28px); transition:all .8s ease; }
+  .reveal.show { opacity:1; transform:none; }
+  .filter-btn.active { background:#fff; color:#070707; border-color:#fff; }
+  .work-item { transition:.4s; }
+  .work-item.hide { display:none; }
+  input, textarea, select { background:#0d0d0d; border:1px solid var(--line); color:#fff; border-radius:.75rem; padding:.8rem 1rem; width:100%; transition:.3s; font-family:inherit; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.1); }
+  ::placeholder { color:#666; }
+  ::-webkit-scrollbar { width:8px } ::-webkit-scrollbar-track { background:#070707 } ::-webkit-scrollbar-thumb { background:#333; border-radius:8px }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ========== الهيدر ========== -->
+<header id="header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3">
+      <img src="logo.png" alt="شعار Jody ai" class="h-11 w-11 rounded-full object-cover border border-white/20 bg-black" onerror="this.style.display='none'">
+      <span class="text-xl font-extrabold tracking-wide">Jody <span class="text-ash">ai</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-silver">
+      <a href="#home" class="nav-link hover:text-white transition">الرئيسية</a>
+      <a href="#about" class="nav-link hover:text-white transition">من نحن</a>
+      <a href="#services" class="nav-link hover:text-white transition">خدماتنا</a>
+      <a href="#works" class="nav-link hover:text-white transition">أعمالنا</a>
+      <a href="#testimonials" class="nav-link hover:text-white transition">آراء العملاء</a>
+      <a href="#contact" class="nav-link hover:text-white transition">تواصل معنا</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden sm:inline-block btn-primary rounded-xl px-5 py-2.5 text-sm">تواصل معنا</a>
+      <button id="menuBtn" class="lg:hidden w-11 h-11 rounded-xl border border-white/20 grid place-items-center" aria-label="القائمة">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-ink/95 backdrop-blur border-t border-white/10">
+    <div class="px-5 py-4 flex flex-col gap-1 text-silver font-semibold">
+      <a href="#home" class="py-3 border-b border-white/5">الرئيسية</a>
+      <a href="#about" class="py-3 border-b border-white/5">من نحن</a>
+      <a href="#services" class="py-3 border-b border-white/5">خدماتنا</a>
+      <a href="#works" class="py-3 border-b border-white/5">أعمالنا</a>
+      <a href="#testimonials" class="py-3 border-b border-white/5">آراء العملاء</a>
+      <a href="#contact" class="py-3">تواصل معنا</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ========== البانر الرئيسي ========== -->
+<section id="home" class="hero-bg relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+  <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal text-center lg:text-right">
+      <span class="inline-block text-xs border border-white/20 rounded-full px-4 py-1.5 text-silver mb-6">✦ وكالة رقمية بلمسة ذكية</span>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight glow-text">
+        كل ما تحتاجه <span class="text-transparent bg-clip-text bg-gradient-to-l from-white to-ash">هنا</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-silver leading-loose max-w-xl mx-auto lg:mx-0">
+        لسنا الوحيدون ولكننا الأفضل. نصمم ونكتب وننفذ ما تطلبه بإتقان يليق بنشاطك.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-4 justify-center lg:justify-start">
+        <a href="#contact" class="btn-primary rounded-xl px-8 py-3.5">تواصل معنا ←</a>
+        <a href="#services" class="btn-outline rounded-xl px-8 py-3.5">استكشف خدماتنا</a>
+      </div>
+    </div>
+    <div class="reveal relative flex justify-center">
+      <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-white/10 blur-3xl pulse-glow"></div>
+      <div class="relative float">
+        <div class="absolute -inset-5 rounded-full border border-white/10"></div>
+        <div class="absolute -inset-10 rounded-full border border-white/5"></div>
+        <img src="logo.png" alt="Jody ai" class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full object-cover border border-white/20 bg-black shadow-[0_0_80px_rgba(255,255,255,.12)]" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== شركاء النجاح ========== -->
+<section id="partners" class="bg-coal border-y border-white/10 py-12">
+  <div class="max-w-7xl mx-auto px-5">
+    <p class="text-center text-ash text-sm font-semibold mb-8 tracking-widest">شركاء النجاح</p>
+    <!-- استبدل كل مربع بشعار شريكك الحقيقي: <img src="partner1.png" class="h-10 mx-auto opacity-70"> -->
+    <div class="grid grid-cols-3 md:grid-cols-6 gap-5">
+      <script>
+        document.write(Array.from({length:6},(_,i)=>`
+          <div class="reveal h-20 rounded-2xl border border-dashed border-white/15 grid place-items-center text-ash/60 hover:text-white hover:border-white/40 transition">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>
+          </div>`).join(''));
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ========== من نحن ========== -->
+<section id="about" class="py-20 lg:py-28 bg-ink">
+  <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal order-2 lg:order-1">
+      <div class="card rounded-3xl p-8 relative overflow-hidden">
+        <div class="absolute -top-16 -left-16 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
+        <div class="relative grid place-items-center py-6">
+          <img src="logo.png" alt="Jody ai" class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-cover bg-black border border-white/10" onerror="this.style.display='none'">
+        </div>
+        <p class="relative text-center text-silver font-semibold mt-2">Jody ai — حلول بإحساس وإتقان</p>
+      </div>
+    </div>
+    <div class="reveal order-1 lg:order-2 text-center lg:text-right">
+      <span class="inline-block text-xs border border-white/20 rounded-full px-4 py-1.5 text-silver mb-5">من نحن</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold leading-snug">كل ما تحتاجه هنا،<br><span class="text-ash">لسنا الوحيدون ولكننا الأفضل</span></h2>
+      <p class="mt-6 text-silver leading-loose">
+        في <b class="text-white">Jody ai</b> نجمع بين الإبداع والتقنية لنقدّم لك خدمات رقمية تُبرز نشاطك التجاري وتمنحك حضوراً احترافياً. من تصميم الموقع إلى كتابة ملفك الشخصي، ننفّذ طلبك كما تتخيله وأفضل.
+      </p>
+      <ul class="mt-7 space-y-3 text-silver">
+        <li class="flex items-center gap-3 justify-center lg:justify-start"><span class="w-6 h-6 rounded-full icon-box grid place-items-center text-xs font-bold">✓</span> تصاميم عصرية تناسب هوية نشاطك</li>
+        <li class="flex items-center gap-3 justify-center lg:justify-start"><span class="w-6 h-6 rounded-full icon-box grid place-items-center text-xs font-bold">✓</span> التزام بالجودة ومواعيد التسليم</li>
+        <li class="flex items-center gap-3 justify-center lg:justify-start"><span class="w-6 h-6 rounded-full icon-box grid place-items-center text-xs font-bold">✓</span> اطلب ما تريد... وننفذه لك</li>
+        <li class="flex items-center gap-3 justify-center lg:justify-start"><span class="w-6 h-6 rounded-full icon-box grid place-items-center text-xs font-bold">✓</span> دعم وتواصل مباشر عبر واتساب</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== خدماتنا ========== -->
+<section id="services" class="py-20 lg:py-28 bg-coal">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">خدماتنا</h2>
+      <p class="text-ash mt-3">حلول متكاملة تغطي احتياجك الرقمي</p>
+      <div class="divider"></div>
+    </div>
+    <div id="servicesGrid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ========== الإحصائيات ========== -->
+<section id="stats" class="relative py-16 bg-ink border-y border-white/10 overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-30"></div>
+  <div id="statsGrid" class="relative max-w-6xl mx-auto px-5 grid grid-cols-2 lg:grid-cols-4 gap-5"></div>
+</section>
+
+<!-- ========== أحدث الأعمال ========== -->
+<section id="works" class="py-20 lg:py-28 bg-coal">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">أحدث أعمالنا</h2>
+      <p class="text-ash mt-3">نماذج من مشاريعنا التي نفتخر بها</p>
+      <div class="divider"></div>
+    </div>
+    <div id="filters" class="mt-10 flex flex-wrap justify-center gap-3">
+      <button class="filter-btn active border border-white/20 rounded-full px-5 py-2 text-sm font-semibold transition" data-filter="all">الكل</button>
+      <button class="filter-btn border border-white/20 rounded-full px-5 py-2 text-sm font-semibold transition" data-filter="websites">مواقع</button>
+      <button class="filter-btn border border-white/20 rounded-full px-5 py-2 text-sm font-semibold transition" data-filter="profiles">ملفات شخصية</button>
+      <button class="filter-btn border border-white/20 rounded-full px-5 py-2 text-sm font-semibold transition" data-filter="custom">طلبات خاصة</button>
+    </div>
+    <div id="worksGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ========== آراء العملاء ========== -->
+<section id="testimonials" class="py-20 lg:py-28 bg-ink">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">آراء عملائنا</h2>
+      <p class="text-ash mt-3">ماذا يقول عملاؤنا عن تجربة العمل معنا</p>
+      <div class="divider"></div>
+    </div>
+    <div id="testiGrid" class="mt-14 grid md:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ========== التواصل ========== -->
+<section id="contact" class="py-20 lg:py-28 bg-coal">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold">تواصل معنا</h2>
+      <p class="text-ash mt-3">اكتب طلبك وسيصلنا مباشرة على واتساب</p>
+      <div class="divider"></div>
+    </div>
+    <div class="mt-14 grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2 space-y-4 reveal">
+        <a href="tel:0125692119" class="card rounded-2xl p-5 flex items-center gap-4">
+          <span class="icon-box w-12 h-12 rounded-xl grid place-items-center text-xl">☎</span>
+          <div><p class="text-ash text-sm">الهاتف</p><p class="font-bold" dir="ltr">0125692119</p></div>
+        </a>
+        <a href="mailto:jehanadel934@gmail.com" class="card rounded-2xl p-5 flex items-center gap-4">
+          <span class="icon-box w-12 h-12 rounded-xl grid place-items-center text-xl">✉</span>
+          <div class="min-w-0"><p class="text-ash text-sm">البريد الإلكتروني</p><p class="font-bold break-all" dir="ltr">jehanadel934@gmail.com</p></div>
+        </a>
+        <div class="card rounded-2xl p-5 flex items-center gap-4">
+          <span class="icon-box w-12 h-12 rounded-xl grid place-items-center text-xl">⌖</span>
+          <div><p class="text-ash text-sm">العنوان</p><p class="font-bold">الخرطوم - الكلاكلة</p></div>
+        </div>
+        <a href="#" class="wa-link btn-primary rounded-2xl p-4 flex items-center justify-center gap-2 text-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 0 0 22 12a10.9 10.9 0 0 0-1.5-8.5zM12 20a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-2.8.7.8-2.7-.2-.3A9 9 0 1 1 12 20zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.5a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg>
+          تحدث معنا على واتساب
+        </a>
+      </div>
+      <form id="contactForm" class="lg:col-span-3 card rounded-3xl p-6 sm:p-8 space-y-4 reveal">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="text" id="fName" placeholder="الاسم الكامل" required>
+          <input type="tel" id="fPhone" placeholder="رقم الهاتف" required dir="rtl">
+        </div>
+        <select id="fService" required>
+          <option value="" disabled selected>اختر الخدمة المطلوبة</option>
+        </select>
+        <textarea id="fMsg" rows="5" placeholder="اكتب تفاصيل طلبك هنا..." required></textarea>
+        <button type="submit" class="btn-primary rounded-xl px-8 py-3.5 w-full">إرسال الطلب عبر واتساب</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== الفوتر ========== -->
+<footer class="bg-ink border-t border-white/10 pt-14 pb-6">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5 mb-12">
+      <div class="text-center md:text-right">
+        <h3 class="font-bold text-lg">جاهز لتبدأ مشروعك؟</h3>
+        <p class="text-ash text-sm mt-1">راسلنا الآن ونحن نتولى الباقي.</p>
+      </div>
+      <a href="#" class="wa-link btn-primary rounded-xl px-8 py-3">ابدأ الآن</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <a href="#home" class="flex items-center gap-3 mb-4">
+          <img src="logo.png" alt="شعار Jody ai" class="h-12 w-12 rounded-full object-cover border border-white/20 bg-black" onerror="this.style.display='none'">
+          <span class="text-xl font-extrabold">Jody <span class="text-ash">ai</span></span>
+        </a>
+        <p class="text-ash text-sm leading-loose">كل ما تحتاجه هنا، لسنا الوحيدون ولكننا الأفضل.</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4">روابط سريعة</h4>
+        <ul class="space-y-2 text-ash text-sm">
+          <li><a class="hover:text-white" href="#home">الرئيسية</a></li>
+          <li><a class="hover:text-white" href="#about">من نحن</a></li>
+          <li><a class="hover:text-white" href="#services">خدماتنا</a></li>
+          <li><a class="hover:text-white" href="#works">أعمالنا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4">خدماتنا</h4>
+        <ul id="footerServices" class="space-y-2 text-ash text-sm"></ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4">تواصل معنا</h4>
+        <ul class="space-y-2 text-ash text-sm">
+          <li dir="ltr" class="text-right">0125692119</li>
+          <li dir="ltr" class="text-right break-all">jehanadel934@gmail.com</li>
+          <li>الخرطوم - الكلاكلة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 text-center text-ash text-sm">
+      © <span id="year"></span> Jody ai. جميع الحقوق محفوظة.
+    </div>
+  </div>
+</footer>
+
+<!-- زر واتساب عائم -->
+<a href="#" class="wa-link fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full btn-primary grid place-items-center shadow-2xl" aria-label="واتساب">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 0 0 22 12a10.9 10.9 0 0 0-1.5-8.5zM12 20a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-2.8.7.8-2.7-.2-.3A9 9 0 1 1 12 20z"/></svg>
+</a>
+
+<script>
+/* =========================================================
+   إعدادات قابلة للتعديل بسهولة
+   ========================================================= */
+const WA_NUMBER = "249125692119"; // 0125692119 بصيغة دولية للسودان (+249)
+
+const SERVICES = [
+  { icon:"🌐", title:"تصميم موقع لنشاطك التجاري", desc:"موقع احترافي يعكس هوية نشاطك ويجذب عملاءك." },
+  { icon:"📝", title:"كتابة ملف شخصي جذاب", desc:"ملف شخصي مكتوب باحتراف يبرز إمكانياتك وخبراتك." },
+  { icon:"⚡", title:"اطلب وننفذ", desc:"أخبرنا بما تحتاجه وسنحوله إلى واقع بإتقان." },
+  { icon:"🎨", title:"الهوية البصرية", desc:"شعار وألوان وهوية متكاملة تعبّر عن علامتك." },
+  { icon:"📣", title:"التسويق الرقمي", desc:"محتوى وتصاميم لحسابات التواصل تزيد حضورك." },
+  { icon:"🤖", title:"حلول الذكاء الاصطناعي", desc:"أدوات وحلول ذكية تختصر وقتك وتطور عملك." },
+];
+
+/* ⚠ الأرقام أدناه أمثلة مؤقتة — استبدلها بأرقام نشاطك الحقيقية */
+const STATS = [
+  { num:50,  suffix:"+", label:"مشروع منجز" },
+  { num:30,  suffix:"+", label:"عميل سعيد" },
+  { num:2,   suffix:"+", label:"سنوات خبرة" },
+  { num:98,  suffix:"%", label:"رضا العملاء" },
+];
+
+/* ⚠ أعمال تجريبية — استبدلها بأعمالك (يمكنك إضافة image:"work1.jpg") */
+const WORKS = [
+  { cat:"websites", catLabel:"مواقع", title:"موقع متجر إلكتروني", icon:"🛒" },
+  { cat:"profiles", catLabel:"ملفات شخصية", title:"ملف شخصي لمصمم", icon:"👤" },
+  { cat:"custom",   catLabel:"طلبات خاصة", title:"تنفيذ طلب مخصص", icon:"✨" },
+  { cat:"websites", catLabel:"مواقع", title:"موقع تعريفي لشركة", icon:"🏢" },
+  { cat:"profiles", catLabel:"ملفات شخصية", title:"ملف شخصي لمستشار", icon:"📄" },
+  { cat:"custom",   catLabel:"طلبات خاصة", title:"حل رقمي مخصص", icon:"🧩" },
+];
+
+/* ⚠ آراء تجريبية — استبدلها بآراء عملائك الحقيقيين */
+const TESTIMONIALS = [
+  { text:"تعامل راقٍ وسرعة في التنفيذ، والنتيجة فاقت توقعاتي.", name:"عميل 1", role:"صاحب نشاط تجاري" },
+  { text:"كتبوا لي ملفاً شخصياً احترافياً أعطاني ثقة كبيرة أمام عملائي.", name:"عميل 2", role:"مستقل" },
+  { text:"قلت لهم ما أريد ونفذوه كما تخيلته تماماً. أنصح بالتعامل معهم.", name:"عميل 3", role:"رائد أعمال" },
+];
+
+/* =========================================================
+   بناء الأقسام
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+$('#servicesGrid').innerHTML = SERVICES.map(s => `
+  <div class="card reveal rounded-2xl p-7 text-center lg:text-right">
+    <div class="icon-box w-14 h-14 rounded-xl grid place-items-center text-2xl mx-auto lg:mr-0 lg:ml-auto">${s.icon}</div>
+    <h3 class="font-bold text-lg mt-5">${s.title}</h3>
+    <p class="text-ash text-sm leading-loose mt-2">${s.desc}</p>
+  </div>`).join('');
+
+$('#statsGrid').innerHTML = STATS.map(s => `
+  <div class="card reveal rounded-2xl p-7 text-center">
+    <div class="text-4xl sm:text-5xl font-extrabold glow-text"><span class="counter" data-target="${s.num}">0</span>${s.suffix}</div>
+    <p class="text-ash mt-2 font-semibold">${s.label}</p>
+  </div>`).join('');
+
+$('#worksGrid').innerHTML = WORKS.map(w => `
+  <article class="work-item card rounded-2xl overflow-hidden" data-cat="${w.cat}">
+    <div class="h-48 grid place-items-center text-6xl bg-gradient-to-br from-[#222] to-[#0a0a0a] relative">
+      <div class="absolute inset-0 grid-bg opacity-30"></div>
+      <span class="relative">${w.icon}</span>
+    </div>
+    <div class="p-5 text-center">
+      <span class="inline-block text-xs bg-white/10 text-silver rounded-full px-3 py-1">${w.catLabel}</span>
+      <h3 class="font-bold mt-3">${w.title}</h3>
+    </div>
+  </article>`).join('');
+
+$('#testiGrid').innerHTML = TESTIMONIALS.map(t => `
+  <div class="card reveal rounded-2xl p-7">
+    <div class="text-5xl text-white/30 leading-none">“</div>
+    <p class="text-silver leading-loose mt-1">${t.text}</p>
+    <div class="text-yellow-100/80 mt-4 tracking-widest">★★★★★</div>
+    <p class="font-bold mt-3">${t.name}</p>
+    <p class="text-ash text-sm">${t.role}</p>
+  </div>`).join('');
+
+$('#footerServices').innerHTML = SERVICES.slice(0,4).map(s => `<li>${s.title}</li>`).join('');
+$('#fService').insertAdjacentHTML('beforeend', SERVICES.map(s => `<option value="${s.title}">${s.title}</option>`).join(''));
+$('#year').textContent = new Date().getFullYear();
+
+/* =========================================================
+   التفاعل
+   ========================================================= */
+// قائمة الجوال
+$('#menuBtn').onclick = () => $('#mobileMenu').classList.toggle('hidden');
+$$('#mobileMenu a').forEach(a => a.onclick = () => $('#mobileMenu').classList.add('hidden'));
+
+// خلفية الهيدر عند التمرير + تمييز الرابط النشط
+const header = $('#header');
+const links = [...$$('.nav-link')];
+const sections = links.map(l => $(l.getAttribute('href')));
+function onScroll(){
+  header.classList.toggle('bg-ink/90', scrollY > 30);
+  header.classList.toggle('backdrop-blur', scrollY > 30);
+  header.classList.toggle('border-b', scrollY > 30);
+  header.classList.toggle('border-white/10', scrollY > 30);
+  let cur = 0;
+  sections.forEach((s,i)=>{ if (s && s.getBoundingClientRect().top < 140) cur = i; });
+  links.forEach((l,i)=>{ l.classList.toggle('text-white', i===cur); });
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+// فلتر الأعمال
+$$('.filter-btn').forEach(btn => btn.onclick = () => {
+  $$('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  $$('.work-item').forEach(it => it.classList.toggle('hide', f !== 'all' && it.dataset.cat !== f));
+});
+
+// ظهور تدريجي + عدّادات
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('show');
+    e.target.querySelectorAll?.('.counter').forEach(animateCounter);
+    io.unobserve(e.target);
+  });
+}, {threshold:.15});
+$$('.reveal').forEach(el => io.observe(el));
+
+function animateCounter(el){
+  if (el.dataset.done) return; el.dataset.done = 1;
+  const target = +el.dataset.target, dur = 1600, t0 = performance.now();
+  (function tick(t){
+    const p = Math.min((t - t0) / dur, 1);
+    el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = target;
+  })(t0);
+}
+
+// روابط واتساب
+const waBase = `https://wa.me/${WA_NUMBER}`;
+$$('.wa-link').forEach(a => {
+  a.href = `${waBase}?text=${encodeURIComponent('مرحباً Jody ai، أرغب بالاستفسار عن خدماتكم.')}`;
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+// نموذج التواصل → واتساب
+$('#contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `مرحباً Jody ai 👋\nالاسم: ${$('#fName').value}\nالهاتف: ${$('#fPhone').value}\nالخدمة: ${$('#fService').value}\nالتفاصيل: ${$('#fMsg').value}`;
+  window.open(`${waBase}?text=${encodeURIComponent(msg)}`, '_blank');
+});
+</script>
+</body>
+</html>
